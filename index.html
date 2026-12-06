@@ -115,7 +115,7 @@ html[lang=en] #paper,html[lang=en] #doc{direction:rtl;text-align:right}
 
 <div class="wrap">
 <header style="display:block"><div class="mq-lang" role="group" aria-label="Language"><button type="button" data-l="ar" class="on">عربي</button><button type="button" data-l="en">EN</button></div><div class="mq-hero" role="banner"><h1 class="mq-n">منقذك</h1><div class="mq-e">Your HR Lifesaver</div></div></header>
-<div class="mq-upd" data-en="📅 Saudization &amp; Labor Law data updated: <b>28 Nov 2026</b> — reviewed weekly against Ministry of Human Resources decisions" style="max-width:1100px;margin:12px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted);text-align:center">📅 بيانات التوطين ونظام العمل محدّثة حتى: <b style="color:var(--navy)">28 نوفمبر 2026</b> — تُراجع أسبوعيًا مع قرارات وزارة الموارد البشرية</div>
+<div class="mq-upd" data-en="📅 Saudization &amp; Labor Law data updated: <b>6 Dec 2026</b> — reviewed weekly against Ministry of Human Resources decisions" style="max-width:1100px;margin:12px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted);text-align:center">📅 بيانات التوطين ونظام العمل محدّثة حتى: <b style="color:var(--navy)">6 ديسمبر 2026</b> — تُراجع أسبوعيًا مع قرارات وزارة الموارد البشرية</div>
 
 <nav aria-label="الحاسبات">
   <a href="ats-checker.html">منقذ السيرة 🛟</a>
@@ -923,7 +923,7 @@ function draw(){
  var L=U.map(function(u){var p=u[0].split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]);return{u:u,d:d,n:Math.round((d-t)/864e5),p:p}}).filter(function(x){return x.n>=0}).slice(0,3);
  if(!L.length){el.hidden=true;return}
  el.hidden=false;
- el.innerHTML='<h2>'+(en?'📅 Upcoming regulatory changes':'📅 تغييرات نظامية قادمة')+'<small>'+(en?'Last reviewed: Nov 2026':'آخر مراجعة: نوفمبر 2026')+'</small></h2><ul>'+L.map(function(x){
+ el.innerHTML='<h2>'+(en?'📅 Upcoming regulatory changes':'📅 تغييرات نظامية قادمة')+'<small>'+(en?'Last reviewed: Dec 2026':'آخر مراجعة: ديسمبر 2026')+'</small></h2><ul>'+L.map(function(x){
   var dt=en?(x.p[2]+' '+ME[x.p[1]-1]+' '+x.p[0]):(x.p[2]+' '+MA[x.p[1]-1]+' '+x.p[0]);
   var left=x.n===0?(en?'Today':'اليوم'):(en?(x.n+' days left'):('باقي '+x.n+' يوم'));
   return '<li><a href="'+x.u[3]+'"><span class="dt">'+dt+'</span><span>'+(en?x.u[2]:x.u[1])+'</span><span class="left'+(x.n<=30?' soon':'')+'">'+left+'</span></a></li>'}).join('')+'</ul>';
