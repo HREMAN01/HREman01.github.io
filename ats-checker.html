@@ -923,9 +923,15 @@ function recruiterEval(cv,jd,R){
 }
 
 
-/* ---------- التوطين في مهنتك | Saudization of your profession (MHRSD decisions — data as of 28 Nov 2026) ---------- */
-const SAUD_ASOF={ar:'28 نوفمبر 2026',en:'28 Nov 2026'};
+/* ---------- التوطين في مهنتك | Saudization of your profession (MHRSD decisions — data as of 17 Dec 2026) ---------- */
+const SAUD_ASOF={ar:'17 ديسمبر 2026',en:'17 Dec 2026'};
 const SAUD=[
+ {re:/(مدير (ميناء|عمليات (ال)?موانئ|عمليات (ال)?مواني|النقل البحري)|port (operations )?manager|maritime transport manager)/,ar:'مهن مدراء النقل البحري والموانئ',en:'Maritime transport & port managers',rate:50,live:false,dAr:'يبدأ 17 يونيو 2027',dEn:'starts 17 Jun 2027',minAr:'عامل واحد فأكثر في هذه المهن',minEn:'1+ worker in these professions'},
+ {re:/(ربان|ملاح بحري|مراقب (بحري|موانئ|مواني)|مرشد حركه السفن|ship master|ship captain|ferry master|tug(boat)? master|tanker master|marine navigator|vessel traffic|port controller)/,ar:'مهن القطاع البحري والموانئ (8 مهن)',en:'Maritime & port professions (8)',rate:30,live:false,dAr:'يبدأ 17 يونيو 2027',dEn:'starts 17 Jun 2027',minAr:'3 عاملين فأكثر في هذه المهن',minEn:'3+ workers in these professions'},
+ {re:/((كهربائي|كهربايي|ميكانيكي) قطارات|(railway|train) (electrician|mechanic))/,ar:'مهن فنيي القطارات',en:'Railway technicians',rate:50,live:false,dAr:'يبدأ 17 يونيو 2027',dEn:'starts 17 Jun 2027',minAr:'3 عاملين فأكثر في هذه المهن',minEn:'3+ workers in these professions'},
+ {re:/(وسيط شحن|freight broker)/,ar:'وسيط شحن',en:'Freight broker',rate:35,live:false,dAr:'يبدأ 17 يونيو 2027',dEn:'starts 17 Jun 2027',minAr:'3 عاملين فأكثر في هذه المهنة',minEn:'3+ workers in this profession'},
+ {re:/(سايق حافل|bus driver)/,ar:'سائق حافلة (النقل التعليمي فقط)',en:'Bus driver (educational transport only)',rate:70,live:false,dAr:'يبدأ 17 يونيو 2027: 70% في النقل التعليمي الحكومي، و35% في الخاص (55% في 18 يونيو 2028 و70% في 17 يونيو 2029)',dEn:'starts 17 Jun 2027: 70% in government educational transport; 35% in private (55% on 18 Jun 2028, 70% on 17 Jun 2029)'},
+ {re:/(سايق شاحنه ثقيل|heavy truck driver|tow truck driver)/,ar:'سائق شاحنة ثقيلة (نشاط سحب وقطر المركبات فقط)',en:'Heavy truck driver (vehicle towing & recovery only)',rate:20,live:false,dAr:'يبدأ 17 يونيو 2027',dEn:'starts 17 Jun 2027'},
  {re:/(فني (هندس|مساح|كهرب|ميكانيك|مدني|الكترون|صيان)|رسام (معماري|هندسي)|draftsman|drafter|surveyor|engineering technician|(civil|electrical|mechanical|electronic|maintenance) technician)/,ar:'المهن الفنية الهندسية (94 مهنة)',en:'Technical engineering professions (94)',rate:35,live:false,dAr:'يبدأ 9 مايو 2027',dEn:'starts 9 May 2027',minAr:'5 عاملين فأكثر في هذه المهن',minEn:'5+ workers in these professions'},
  {re:/(مشتريات|مدير عقود|امين مستودع|مدير مستودع|اخصائي مستودعات|خدمات لوجستيه|مناقصات|تجاره الكترونيه|ابحاث اسواق|procurement|purchas|buyer|storekeeper|warehouse|logistics manager|tender|contracts? manager|e-?commerce specialist|market research)/,ar:'مهن المشتريات (12 مهنة)',en:'Procurement professions (12)',rate:70,live:true,dAr:'مطبّق منذ 31 مايو 2026',dEn:'in force since 31 May 2026',minAr:'3 عاملين فأكثر في هذه المهن',minEn:'3+ workers in these professions'},
  {re:/(محاسب|accountant|accounting)/,ar:'المهن المحاسبية',en:'Accounting professions',rate:50,live:true,dAr:'مطبّق منذ 27 أكتوبر 2026 (يرتفع إلى 60% في 27 أكتوبر 2027)',dEn:'in force since 27 Oct 2026 (rises to 60% on 27 Oct 2027)',minAr:'5 محاسبين فأكثر',minEn:'5+ accountants',xAr:'والحد الأدنى للأجر 6,000 ريال للبكالوريوس و4,500 للدبلوم',xEn:'minimum wage SAR 6,000 (bachelor) / 4,500 (diploma)'},
