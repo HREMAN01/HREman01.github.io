@@ -137,7 +137,7 @@ const show=n=>n===null?T('غير ممكن مع وجود غير سعوديين','
 function info(){if(!sel){$('info').innerHTML='';return}const d=DEC[key],p=phase(d),R=rule(key,0);
  let h=row(T('المسمى','Title'),esc(nm(sel)))+row(T('القرار / الدليل','Decision / guide'),esc(dn(key)))+row(T('رقم القرار','Decision no.'),d.no||T('يحتاج إلى تحقق','Needs verification'));
  h+=row(T('النسبة النظامية','Statutory ratio'),(p.cur?p.cur[1]+'%':T('لم تبدأ بعد','Not started'))+(d.ok?'':T(' — يحتاج إلى تحقق',' — unverified')))+row(T('تاريخ التطبيق','Effective date'),p.cur?p.cur[0]:'—')+row(T('مراحل قادمة','Upcoming phases'),p.next.map(x=>x[1]+'% — '+x[0]).join('<br>')||'—');
- h+=row(T('الحد الأدنى للأجر','Minimum wage'),T(d.wa,d.we))+row(T('شروط الاحتساب','Counting conditions'),T(d.ca,d.ce))+row(T('ينطبق من','Applies from'),d.min+T(' عاملين فأكثر في مهن القرار',' workers in covered professions'));
+ h+=row(T('الحد الأدنى للأجر','Minimum wage'),T(d.wa,d.we))+row(T('شروط الاحتساب','Counting conditions'),T(d.ca,d.ce))+row(T('ينطبق من','Applies from'),(d.min?d.min+T(' عاملين فأكثر في مهن القرار',' workers in covered professions'):T('لم يُذكر حد لعدد العاملين — راجع الدليل','No minimum headcount stated — check the guide')));
  h+=row(T('المصدر','Source'),d.url?`<a href="${d.url}" target="_blank" rel="noopener">${T('موقع الوزارة','Ministry site')}</a>`:T('الدليل المرفق؛ الرابط يحتاج إلى تحقق','Attached guide; link needs verification'))+row(T('آخر تحقق','Last checked'),d.chk||T('لم يُتحقق — منقول من بيانات الموقع','Not checked — carried over from site data'));
  if(T(d.na,d.ne))h+=row(T('ملاحظة','Note'),T(d.na,d.ne));
  if(sel.d.length>1)h+=row(T('أكثر من قرار','Several decisions'),sel.d.map(k=>esc(dn(k))).join(' + ')+T('. تُطبّق النسبة الأعلى.','. The higher ratio applies.'));
