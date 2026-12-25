@@ -175,7 +175,7 @@ html[lang=en] #paper,html[lang=en] #doc{direction:rtl;text-align:right}
 </style>
 <script id="mq-new-js">
 (function(){
-var N=[['nitaqat','x_imp','📊','تحليل أثر التوطين والأجور','Saudization & wage impact'],['cost','x_fees','🪪','رسوم الإقامة','Iqama fees'],['cost','x_visa','✈️','رسوم التأشيرة ونقل الخدمات','Visa & transfer fees'],['salary','x_mud','📈','التزام مُدد','Mudad compliance'],['dates','v-dates','📅','متابعة التواريخ','Date tracker']];
+var N=[['nitaqat','x_imp','📊','تحليل أثر التوطين والأجور','Saudization & wage impact'],['cost','x_fees','🪪','رسوم الإقامة','Iqama fees'],['cost','x_visa','✈️','رسوم التأشيرة ونقل الخدمات','Visa & transfer fees'],['salary','x_mud','📈','التزام مُدد','Mudad compliance'],['dates','v-dates','📅','متابعة التواريخ','Date tracker'],['notice','x_77','⚖️','تعويض المادة 77','Art. 77 compensation']];
 var el=document.getElementById('mqnew');
 function draw(){var en=document.documentElement.lang==='en';
  el.innerHTML='<h2><b>'+(en?'New':'جديد')+'</b>'+(en?'New tools':'حاسبات وأدوات جديدة')+'</h2><div>'+N.map(function(x,i){return '<button type="button" data-i="'+i+'"><i aria-hidden="true">'+x[2]+'</i>'+(en?x[4]:x[3])+'</button>'}).join('')+'</div>'}
@@ -666,6 +666,7 @@ draw();window.addEventListener('mqlang',draw);
     <div class="status" id="q_st"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="copy reset" type="button">تصفير</button><button class="copy" data-copy="notice">نسخ النتيجة</button></div>
   </div>
+  <div id="x_77" class="card mz wide"></div>
 </section>
 
 <section id="v-dates" class="calc" hidden>
@@ -1355,7 +1356,56 @@ function draw(){
   var dt=en?(x.p[2]+' '+ME[x.p[1]-1]+' '+x.p[0]):(x.p[2]+' '+MA[x.p[1]-1]+' '+x.p[0]);
   var left=x.n===0?(en?'Today':'اليوم'):(en?(x.n+' days left'):('باقي '+x.n+' يوم'));
   return '<li><a href="'+x.u[3]+'"><span class="dt">'+dt+'</span><span>'+(en?x.u[2]:x.u[1])+'</span><span class="left'+(x.n<=30?' soon':'')+'">'+left+'</span></a>'+(x.u[6]?'<a href="'+x.u[6]+'" target="_blank" rel="noopener" style="display:block;font-size:12px;text-decoration:underline;padding:0 0 6px;background:none;border:0;color:inherit;opacity:.75">'+(en?'Source: '+x.u[5]:'المصدر: '+x.u[4])+'</a>':'')+'</li>'}).join('')+'</ul>';
+ el.insertAdjacentHTML('beforeend','<button type="button" data-ics style="font:inherit;font-weight:700;cursor:pointer;width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--hl);color:var(--navy)">'+(en?'Add all deadlines to my calendar':'أضف كل المواعيد لتقويمك')+'</button><p class="note">'+(en?'Reminders 30 and 7 days before. A one-time copy: later changes do not update it.':'مع تنبيه قبل 30 و7 أيام. نسخة لمرة وحدة، وما تتحدث تلقائيًا لو تغير موعد.')+'</p>');
 }
+function ics(){
+ var en=document.documentElement.lang==='en',p2=function(n){return (n<10?'0':'')+n},day=function(d){return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())};
+ var esc=function(v){return String(v).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n')};
+ var fold=function(l){var o='',n=0;Array.from(l).forEach(function(c){var b=new TextEncoder().encode(c).length;if(n+b>73){o+='\r\n ';n=1}o+=c;n+=b});return o};
+ var now=new Date(),t=new Date();t.setHours(0,0,0,0);
+ var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Munqithak//HR deadlines//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+ U.forEach(function(u,i){var p=u[0].split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]);if(d<t)return;
+  var title=en?u[2]:u[1],desc=(u[4]?(en?'Source: ':'المصدر: ')+(en?u[5]:u[4])+(u[6]?' '+u[6]:'')+'\n':'')+'https://hreman01.github.io/';
+  L.push('BEGIN:VEVENT','UID:mq-'+u[0]+'-'+i+'@hreman01.github.io','DTSTAMP:'+now.toISOString().replace(/[-:]|\.\d+/g,''),
+   'DTSTART;VALUE=DATE:'+day(d),'DTEND;VALUE=DATE:'+day(new Date(p[0],p[1]-1,p[2]+1)),'SUMMARY:'+esc(title),'DESCRIPTION:'+esc(desc),'TRANSP:TRANSPARENT');
+  [30,7].forEach(function(n){L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+esc(title),'TRIGGER:-P'+n+'D','END:VALARM')});
+  L.push('END:VEVENT')});
+ L.push('END:VCALENDAR');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));
+ a.download='munqithak-deadlines.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+(function(){var el=document.getElementById('upd');if(el)el.addEventListener('click',function(e){if(e.target.closest('button[data-ics]'))ics()})})();
+draw();window.addEventListener('mqlang',draw);
+})();
+</script>
+<script id="mq-77-js">
+(function(){
+var box=document.getElementById('x_77'),V={};
+var L=function(a,e){return document.documentElement.lang==='en'?e:a};
+var f=function(n){return (Math.round(n*100)/100).toLocaleString('en-US')};
+function fld(k,ar,en,type){return '<label>'+L(ar,en)+'<input data-k="'+k+'" type="'+type+'"'+(type==='number'?' min="0" step="any" inputmode="decimal"':'')+' value="'+(V[k]||'')+'"></label>'}
+function draw(){var fix=V.ct==='fix';
+ box.innerHTML='<h2>'+L('تعويض إنهاء العقد (المادة 77)','Termination compensation (Art. 77)')+'</h2><div class="grid">'+
+ '<label>'+L('نوع العقد','Contract type')+'<select data-k="ct"><option value="ind">'+L('غير محدد المدة','Indefinite')+'</option><option value="fix"'+(fix?' selected':'')+'>'+L('محدد المدة','Fixed term')+'</option></select></label>'+
+ fld('w','الأجر الشهري الفعلي','Actual monthly wage','number')+
+ (fix?fld('e','تاريخ إنهاء العقد','Termination date','date')+fld('x','تاريخ نهاية العقد','Contract end date','date')
+     :fld('s','تاريخ المباشرة','Joining date','date')+fld('e','تاريخ إنهاء العقد','Termination date','date'))+
+ fld('c','تعويض منصوص عليه في العقد (إن وجد)','Compensation stated in the contract (if any)','number')+
+ '</div><div id="r77"></div><p class="note">'+L('ينطبق إذا كان الإنهاء لسبب غير مشروع، والتعويض يستحقه الطرف المتضرر (الموظف أو صاحب العمل). وهو غير مكافأة نهاية الخدمة وبدل الإشعار ورصيد الإجازات. الحكم النهائي للمحكمة العمالية.','Applies when termination is for an illegitimate reason; the harmed party (employee or employer) is entitled. It is separate from end-of-service award, notice pay and leave balance. The labour court has the final say.')+
+ '<br>'+L('المصدر: نظام العمل، المادة 77. ','Source: Labor Law, Art. 77. ')+'<a href="https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/regulation-and-procedures" target="_blank" rel="noopener">'+L('أنظمة وزارة الموارد البشرية','HRSD regulations')+'</a></p>';
+ calc()}
+function add(a,n){var d=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+n,1)),last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(a.getUTCDate(),last));return d}
+function span(a,b,step){var s=new Date(a),e=new Date(b),n=0;while(add(s,(n+1)*step)<=e)n++;return{n:n,d:Math.round((e-add(s,n*step))/864e5)}}
+function calc(){var out=document.getElementById('r77'),w=+V.w,c=+V.c,fix=V.ct==='fix',a=fix?V.e:V.s,b=fix?V.x:V.e;
+ if(c>0){out.innerHTML='<div class="big" style="margin-top:12px"><span>'+L('التعويض المنصوص في العقد','Contract compensation')+'</span><b>'+f(c)+' '+L('ريال','SAR')+'</b></div><p class="note">'+L('إذا نص العقد على تعويض محدد فهو المعتمد بدل حساب المادة.','A specific amount in the contract applies instead of the statutory formula.')+'</p>';return}
+ if(!(w>0)||!a||!b){out.innerHTML='<p class="note">'+L('اكتب الأجر والتواريخ.','Enter the wage and dates.')+'</p>';return}
+ var days=Math.round((Date.parse(b)-Date.parse(a))/864e5);
+ if(!(days>0)){out.innerHTML='<div class="verdict bad">'+L('راجع ترتيب التواريخ.','Check the date order.')+'</div>';return}
+ var raw,how;
+ if(fix){var m=span(a,b,1);raw=w*m.n+w/30*m.d;how=L('أجر المدة الباقية: ','Remaining term: ')+m.n+L(' شهر و',' months + ')+m.d+L(' يوم = ',' days = ')+f(raw)}
+ else{var k=span(a,b,12),y=k.n+k.d/365;raw=w/2*y;how=L('15 يوم عن كل سنة (وكسور السنة بالنسبة): ','15 days per year (part years pro rata): ')+f(w)+' ÷ 2 × '+f(y)+' = '+f(raw)}
+ var min=w*2,res=Math.max(raw,min);
+ out.innerHTML='<div class="big" style="margin-top:12px"><span>'+L('التعويض التقديري','Estimated compensation')+'</span><b>'+f(res)+' '+L('ريال','SAR')+'</b></div><p class="note">'+how+(raw<min?'<br>'+L('أقل من أجر شهرين، فيطبق الحد الأدنى: ','Below two months of wage, so the minimum applies: ')+f(min):'')+'</p>'}
+box.addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;V[k]=e.target.value;if(k==='ct'){V.e='';draw()}else calc()});
 draw();window.addEventListener('mqlang',draw);
 })();
 </script>
