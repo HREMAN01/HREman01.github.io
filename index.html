@@ -17,12 +17,12 @@
 <title>منقذك | Your HR Lifesaver</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Amiri:wght@400;700&display=swap">
 <style>
 /* Layout: brand header, tab strip of calculators, each tool = input sheet beside a live result statement */
 :root{
   --bg:#F5F3F9;--surface:#FFFFFF;--sunk:#EEEAF5;--line:#E4DFEE;--fg:#2A2338;--muted:#6F6782;--navy:#8A6BBE;--navy-fg:#FFFFFF;--gold:#8A6BBE;--input:#F1EEF7;--input-line:#D3CBE4;--good:#1F6B52;--good-bg:#E4F2EC;--bad:#A8291F;--bad-bg:#F9E4E2;--hl:#ECE6F6;
-  --display:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --display:"Cairo",Tahoma,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#F5F3F9;--surface:#FFFFFF;--sunk:#EEEAF5;--line:#E4DFEE;--fg:#2A2338;--muted:#6F6782;--navy:#8A6BBE;--navy-fg:#FFFFFF;--gold:#8A6BBE;--input:#F1EEF7;--input-line:#D3CBE4;--good:#1F6B52;--good-bg:#E4F2EC;--bad:#A8291F;--bad-bg:#F9E4E2;--hl:#ECE6F6;color-scheme:light}}
@@ -159,46 +159,79 @@ html[lang=en] #paper,html[lang=en] #doc{direction:rtl;text-align:right}
 <body>
 
 <div class="wrap">
-<header style="display:block"><div class="mq-lang" role="group" aria-label="Language"><button type="button" data-l="ar" class="on">عربي</button><button type="button" data-l="en">EN</button></div><div class="mq-hero" role="banner"><h1 class="mq-n">منقذك</h1><div class="mq-e">Your HR Lifesaver</div></div></header>
+<header style="display:block"><div class="mq-lang" role="group" aria-label="Language"><button type="button" data-l="ar" class="on">عربي</button><button type="button" data-l="en">EN</button></div><div class="lh" role="banner"><p class="ask"><span class="ar">العِلمُ يزيدُ بالعطاء، <b>ولا ينقصُ بالمشاركة</b></span><span class="en">Knowledge grows when given, and never shrinks when shared</span></p><h1>منقذك</h1><div class="sub">Your HR Lifesaver</div><svg class="sea" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="w" style="animation-duration:9s" fill="#8A6BBE" fill-opacity="0.55" d="M0 70 Q 50 54 100 70 T 200 70 Q 250 54 300 70 T 400 70 Q 450 54 500 70 T 600 70 Q 650 54 700 70 T 800 70 V120 H0Z"/><g class="buoy"><circle cx="200" cy="52" r="24" fill="none" stroke="#FBF7FF" stroke-width="15"/><circle cx="200" cy="52" r="24" fill="none" stroke="#E9B872" stroke-width="15" stroke-dasharray="18.85 18.85" stroke-dashoffset="9.4"/><circle cx="200" cy="52" r="33" fill="none" stroke="#FBF7FF" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="12 6"/></g><path class="w" style="animation-duration:7s" fill="#B9A1E0" fill-opacity="0.55" d="M0 74 Q 50 60 100 74 T 200 74 Q 250 60 300 74 T 400 74 Q 450 60 500 74 T 600 74 Q 650 60 700 74 T 800 74 V120 H0Z"/><path class="w" style="animation-duration:11s" fill="#F5F3F9" fill-opacity="1" d="M0 90 Q 50 78 100 90 T 200 90 Q 250 78 300 90 T 400 90 Q 450 78 500 90 T 600 90 Q 650 78 700 90 T 800 90 V120 H0Z"/></svg><div class="low"><div class="quick"><a href="#settle"><span class="ar">نهاية الخدمة</span><span class="en">End of service</span></a><a href="#leave"><span class="ar">رصيد الإجازات</span><span class="en">Leave balance</span></a><a href="professions.html"><span class="ar">توطين المهن</span><span class="en">Saudization</span></a><a href="fines.html"><span class="ar">المخالفات</span><span class="en">Fines</span></a></div><p class="cnt" id="mqcnt"></p></div></div></header>
 <div class="mq-upd" data-en="📅 Saudization &amp; Labor Law data updated: <b>25 Dec 2026</b>" style="max-width:1100px;margin:12px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted);text-align:center">📅 بيانات التوطين ونظام العمل محدّثة حتى: <b style="color:var(--navy)">25 ديسمبر 2026</b></div>
 
-<section id="mqnew" class="mz mqnew" aria-label="حاسبات جديدة"></section>
 <style>
-.mqnew{display:block;background:var(--surface);border:2px solid var(--navy);border-radius:16px;padding:12px}
-.mqnew h2{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
-.mqnew h2 b{background:var(--navy);color:var(--surface);border-radius:999px;font-size:12px;padding:2px 10px}
-.mqnew div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media (min-width:760px){.mqnew div{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.mqnew button{font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;background:var(--hl);color:var(--navy);border:1px solid var(--line);border-radius:12px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.mqnew button:first-child{grid-column:1/-1}
-.mqnew button i{font-style:normal;font-size:22px}
+.lh{position:relative;overflow:hidden;text-align:center;margin-top:8px;border-radius:26px 26px 0 0;background:linear-gradient(180deg,#1F1438 0%,#3B2A63 55%,#6E52A3 100%);padding:30px 0 0;color:#fff}
+.lh p{margin:0}
+.lh .ask{font-family:'Amiri',serif;font-weight:700;font-size:clamp(31px,9.4vw,50px);line-height:1.8;color:#fff;padding:0 12px}
+.lh .ask b{display:block;color:#F0C689}
+.lh h1{margin:14px 0 0;font-family:'Amiri',serif;font-size:30px;line-height:1.4;color:#fff}
+.lh .sub{font-size:10.5px;letter-spacing:5px;color:#D9CDF0;text-transform:uppercase}
+.lh .sea{display:block;width:100%;height:150px;margin-top:6px}
+.lh .w{animation:lhw linear infinite}@keyframes lhw{from{transform:translateX(-200px)}to{transform:translateX(0)}}
+.lh .buoy{transform-origin:200px 60px;animation:lhb 4s ease-in-out infinite}@keyframes lhb{0%,100%{transform:translateY(-3px) rotate(-7deg)}50%{transform:translateY(7px) rotate(7deg)}}
+@media (prefers-reduced-motion:reduce){.lh .w,.lh .buoy{animation:none}}
+.lh .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 auto;max-width:360px;background:#F5F3F9;padding:4px 0}
+.lh .quick a{text-decoration:none;font-size:13px;font-weight:700;color:#3B2A63;background:#fff;border:1px solid #D9CDF0;border-radius:999px;padding:9px 15px}
+.lh .low{background:#F5F3F9;padding-bottom:4px;margin-top:-1px}
+.lh .cnt{padding-top:10px;color:#6F6782;font-size:13px}
+.lh .en,html[lang=en] .lh .ar{display:none}html[lang=en] .lh .en{display:inline}html[lang=en] .lh .ask b .en{display:block}
 </style>
-<script id="mq-new-js">
+<nav aria-label="الحاسبات" id="mqdir"></nav>
+<style>
+nav#mqdir{display:block}
+.dq{font:inherit;width:100%;box-sizing:border-box;padding:12px 18px;border-radius:999px;border:1px solid var(--input-line,#D3CBE4);background:var(--surface);color:var(--fg);margin-bottom:12px}
+.dg{display:grid;gap:12px;align-items:start}
+@media (min-width:760px){.dg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dg details{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 16px rgba(59,42,99,.07);overflow:hidden}
+.dg summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px}
+.dg summary::-webkit-details-marker{display:none}
+.dg summary i{grid-row:span 2;font-style:normal;font-size:22px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--surface);border:7px solid transparent;border-color:var(--c) var(--t) var(--c) var(--t)}
+.dg summary b{font-size:16px}
+.dg summary small{grid-column:2;color:var(--muted);font-size:12.5px;font-weight:500;line-height:1.6}
+.dg summary em{grid-column:3;grid-row:1/span 2;font-style:normal;color:var(--c);font-weight:800;font-size:22px;text-align:center;line-height:1.1}
+.dg summary em::after{content:"▾";display:block;font-size:12px}
+.dg details[open] summary em::after{content:"▴"}
+.dg details[open] summary{background:var(--t)}
+.dg ul{list-style:none;margin:0;padding:10px;display:grid;gap:6px}
+.dg li a{display:block;min-height:0;border:0;border-radius:12px;background:var(--sunk);padding:11px 14px;font-weight:600;font-size:14px;color:var(--fg)}
+.dg li a[aria-current="page"]{background:var(--t);color:var(--fg)}
+.dg .none{color:var(--muted);text-align:center}
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;background:#2F2150;border-radius:22px;padding:20px 16px;margin:18px 0}
+.map h3{margin:0 0 8px;font-size:13.5px;color:#fff;border-bottom:2px solid #9C7FCB;padding-bottom:6px}
+.map a{display:block;color:#D9CDF0;text-decoration:none;font-size:12.5px;padding:4px 0}
+@media (min-width:760px){.map{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<script id="mq-dir-js">
 (function(){
-var N=[['nitaqat','x_imp','📊','تحليل أثر التوطين والأجور','Saudization & wage impact'],['cost','x_fees','🪪','رسوم الإقامة','Iqama fees'],['cost','x_visa','✈️','رسوم التأشيرة ونقل الخدمات','Visa & transfer fees'],['salary','x_mud','📈','التزام مُدد','Mudad compliance'],['dates','v-dates','📅','متابعة التواريخ','Date tracker'],['notice','x_77','⚖️','تعويض المادة 77','Art. 77 compensation'],['salary','x_gosi','🛡️','اشتراك التأمينات','GOSI contributions'],['dates','x_date','🗓️','تحويل التاريخ والمدد','Date converter'],['cost','x_dep','👨‍👩‍👧','رسوم المرافقين','Dependents fee'],['fines.html','','🚫','مخالفات المنشأة','Establishment fines'],['faq.html','','❓','أسئلة واختبار','FAQ & quiz'],['salary','x_saned','✅','فاحص أهلية ساند','SANED eligibility']];
-var el=document.getElementById('mqnew');
+var G=[
+['🤝','مستحقات الموظف','Employee entitlements',[['#settle','','المخالصة ونهاية الخدمة','Final settlement & EOS'],['#eos','','مكافأة نهاية الخدمة فقط','End of service only'],['#notice','x_77','تعويض المادة 77','Art. 77 compensation'],['#leave','','رصيد الإجازات','Leave balance'],['#sick','','الإجازة المرضية','Sick leave'],['#spec','','الإجازات الخاصة','Special leave'],['#notice','','التجربة والإشعار','Probation & notice']]],
+['💰','الرواتب والتأمينات','Payroll & GOSI',[['#salary','','هيكلة الراتب','Salary structure'],['#cost','','تكلفة الموظف الفعلية','True employee cost'],['#ot','','العمل الإضافي','Overtime'],['#ded','','الحسميات والغياب','Deductions & absence'],['#salary','x_gosi','اشتراك التأمينات','GOSI contributions'],['#salary','x_saned','فاحص أهلية ساند','SANED eligibility'],['#salary','x_mud','التزام مُدد','Mudad compliance']]],
+['📈','التوطين ونطاقات','Saudization & Nitaqat',[['nitaqat.html','','حاسبة نطاقات','Nitaqat calculator'],['#nitaqat','','حد نطاقات للأجر','Nitaqat wage threshold'],['professions.html','','توطين المهن','Profession Saudization'],['#nitaqat','x_imp','تحليل أثر التوطين والأجور','Saudization & wage impact'],['#saudi','','مخاطر التوطين','Saudization risk']]],
+['⚖️','المخالفات والجزاءات','Violations & penalties',[['fines.html','','مخالفات المنشأة وغراماتها','Establishment fines'],['penalties-guide.html','','دليل جزاءات العاملين','Employee penalties guide']]],
+['🪪','رسوم العمالة غير السعودية','Non-Saudi worker fees',[['#cost','x_fees','رسوم الإقامة ورخصة العمل','Iqama & work permit fees'],['#cost','x_visa','رسوم التأشيرة ونقل الخدمات','Visa & transfer fees'],['#cost','x_dep','رسوم المرافقين','Dependents fee']]],
+['🗓️','التواريخ والمدد','Dates & durations',[['#dates','x_date','تحويل التاريخ وحساب المدد','Date converter'],['#dates','v-dates','متابعة التواريخ','Date tracker']]],
+['✉️','الخطابات والأداء','Letters & performance',[['letters.html','','الخطابات','Letters'],['forms.html','','النماذج','Forms'],['dashboard.html','','لوحة المؤشرات','HR dashboard'],['performance.html','','أداء الموظف','Employee performance'],['greetings.html','','بطاقات منقذك','Greeting cards'],['ats-checker.html','','منقذ السيرة','CV checker']]],
+['❓','أسئلة واختبار','FAQ & quiz',[['faq.html','','الأسئلة الشائعة واختبر معلوماتك','FAQ & quiz']]]];
+var X=[["نهاية الخدمة والتعويض والإجازات", "End of service, compensation and leave", "#8A6BBE", "#EEE7F9"], ["الراتب والإضافي والحسميات والتأمينات", "Salary, overtime, deductions and GOSI", "#2F8C7A", "#E2F3EF"], ["نسبتك وكم تحتاج توظف", "Your ratio and how many to hire", "#3D6FB6", "#E5EEF9"], ["غرامات المنشأة وجزاءات العاملين", "Establishment fines and employee penalties", "#B4574F", "#F9E8E6"], ["الإقامة والتأشيرة والمرافقين", "Iqama, visa and dependents", "#B07A2A", "#F8EEDB"], ["هجري وميلادي ومتابعة المهل", "Hijri, Gregorian and deadlines", "#5E7A8C", "#E8EFF3"], ["خطابات ونماذج ومؤشرات", "Letters, forms and KPIs", "#A0578C", "#F6E7F1"], ["اختبر معلوماتك النظامية", "Test your labor-law knowledge", "#6F7F3A", "#EEF2E0"]];
+var nav=document.getElementById('mqdir');
+function norm(t){return String(t).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'')}
 function draw(){var en=document.documentElement.lang==='en';
- el.innerHTML='<h2><b>'+(en?'New':'جديد')+'</b>'+(en?'New tools':'حاسبات وأدوات جديدة')+'</h2><div>'+N.map(function(x,i){return '<button type="button" data-i="'+i+'"><i aria-hidden="true">'+x[2]+'</i>'+(en?x[4]:x[3])+'</button>'}).join('')+'</div>'}
-el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=N[+b.dataset.i];if(!x[1]){location.href=x[0];return}location.hash=x[0];
- setTimeout(function(){document.getElementById(x[1]).scrollIntoView({behavior:'smooth',block:'start'})},60)});
-draw();window.addEventListener('mqlang',draw);
+ var total=G.reduce(function(n,g){return n+g[3].length},0),c=document.getElementById('mqcnt');if(c)c.textContent=en?total+' tools and calculators':total+' أداة وحاسبة';
+ nav.innerHTML='<input class="dq" type="search" placeholder="'+(en?'Search for a tool…':'ابحث عن أداة…')+'" aria-label="'+(en?'Search':'بحث')+'"><div class="dg">'+G.map(function(g,i){var x=X[i];return '<details name="mqdir" style="--c:'+x[2]+';--t:'+x[3]+'"><summary><i aria-hidden="true">'+g[0]+'</i><b>'+(en?g[2]:g[1])+'</b><em>'+g[3].length+'</em><small>'+(en?x[1]:x[0])+'</small></summary><ul>'+g[3].map(function(x){return '<li data-q="'+norm(x[2]+' '+x[3]+' '+g[1])+'"><a href="'+x[0]+'" data-t="'+x[1]+'">'+(en?x[3]:x[2])+'</a></li>'}).join('')+'</ul></details>'}).join('')+'</div><p class="none" hidden>'+(en?'No matching tool.':'ما فيه أداة بهذا الاسم.')+'</p>';
+ var m=document.getElementById('mqmap');if(!m){m=document.createElement('div');m.id='mqmap';m.className='map';var f=document.querySelector('footer');if(f){f.parentNode.insertBefore(m,f);m.addEventListener('click',go)}else m=null}
+ if(m)m.innerHTML=G.map(function(g){return '<div><h3>'+(en?g[2]:g[1])+'</h3>'+g[3].map(function(x){return '<a href="'+x[0]+'" data-t="'+x[1]+'">'+(en?x[3]:x[2])+'</a>'}).join('')+'</div>'}).join('')}
+nav.addEventListener('input',function(e){if(!e.target.classList.contains('dq'))return;var q=norm(e.target.value.trim()),any=false;
+ nav.querySelectorAll('details').forEach(function(d){var hit=false;d.querySelectorAll('li').forEach(function(l){var m=!q||l.dataset.q.indexOf(q)>=0;l.hidden=!m;if(m)hit=true});d.hidden=!hit;if(q)d.removeAttribute('name');else d.setAttribute('name','mqdir');d.open=!!q&&hit;if(hit)any=true});
+ nav.querySelector('.none').hidden=any});
+function go(e){var a=e.target.closest('a');if(!a||a.getAttribute('href')[0]!=='#')return;var h=a.getAttribute('href').slice(1),t=a.dataset.t||'v-'+h;
+ setTimeout(function(){var el=document.getElementById(t);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+nav.addEventListener('click',go);
+draw();document.addEventListener('DOMContentLoaded',draw);window.addEventListener('mqlang',draw);
 })();
 </script>
-<nav aria-label="الحاسبات">
-  <a href="ats-checker.html">منقذ السيرة 🛟</a>
-  <a href="#nitaqat">التوطين ونطاقات 📈</a>
-  <a href="nitaqat.html" data-en="Nitaqat Calculator 🎯">حاسبة نطاقات 🎯</a>
-  <a href="professions.html" data-en="Profession Saudization 🧑‍💼">توطين المهن 🧑‍💼</a>
-  <a href="#salary">الرواتب والإضافي والحسميات 💰</a>
-  <a href="greetings.html">بطاقات منقذك 🎉</a>
-  <a href="#docs">الخطابات والنماذج ✉</a>
-  <a href="penalties-guide.html">دليل الجزاءات ⚖️</a>
-  <a href="fines.html" data-en="Establishment fines 🚫">مخالفات المنشأة 🚫</a>
-  <a href="faq.html" data-en="FAQ & quiz ❓">أسئلة واختبار ❓</a>
-  <a href="#leave">الإجازات 🌴</a>
-  <a href="#kpi">لوحة المؤشرات والأداء 📊</a>
-  <a href="#settle">المخالصة ونهاية الخدمة 🤝</a>
-</nav>
 <section id="upd" class="upd" aria-label="تغييرات نظامية قادمة" data-en=""></section>
 <style>
 .upd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
