@@ -175,11 +175,11 @@ html[lang=en] #paper,html[lang=en] #doc{direction:rtl;text-align:right}
 </style>
 <script id="mq-new-js">
 (function(){
-var N=[['nitaqat','x_imp','📊','تحليل أثر التوطين والأجور','Saudization & wage impact'],['cost','x_fees','🪪','رسوم الإقامة','Iqama fees'],['cost','x_visa','✈️','رسوم التأشيرة ونقل الخدمات','Visa & transfer fees'],['salary','x_mud','📈','التزام مُدد','Mudad compliance'],['dates','v-dates','📅','متابعة التواريخ','Date tracker'],['notice','x_77','⚖️','تعويض المادة 77','Art. 77 compensation'],['salary','x_gosi','🛡️','اشتراك التأمينات','GOSI contributions']];
+var N=[['nitaqat','x_imp','📊','تحليل أثر التوطين والأجور','Saudization & wage impact'],['cost','x_fees','🪪','رسوم الإقامة','Iqama fees'],['cost','x_visa','✈️','رسوم التأشيرة ونقل الخدمات','Visa & transfer fees'],['salary','x_mud','📈','التزام مُدد','Mudad compliance'],['dates','v-dates','📅','متابعة التواريخ','Date tracker'],['notice','x_77','⚖️','تعويض المادة 77','Art. 77 compensation'],['salary','x_gosi','🛡️','اشتراك التأمينات','GOSI contributions'],['dates','x_date','🗓️','تحويل التاريخ والمدد','Date converter'],['cost','x_dep','👨‍👩‍👧','رسوم المرافقين','Dependents fee'],['fines.html','','🚫','مخالفات المنشأة','Establishment fines'],['faq.html','','❓','أسئلة واختبار','FAQ & quiz']];
 var el=document.getElementById('mqnew');
 function draw(){var en=document.documentElement.lang==='en';
  el.innerHTML='<h2><b>'+(en?'New':'جديد')+'</b>'+(en?'New tools':'حاسبات وأدوات جديدة')+'</h2><div>'+N.map(function(x,i){return '<button type="button" data-i="'+i+'"><i aria-hidden="true">'+x[2]+'</i>'+(en?x[4]:x[3])+'</button>'}).join('')+'</div>'}
-el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=N[+b.dataset.i];location.hash=x[0];
+el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var x=N[+b.dataset.i];if(!x[1]){location.href=x[0];return}location.hash=x[0];
  setTimeout(function(){document.getElementById(x[1]).scrollIntoView({behavior:'smooth',block:'start'})},60)});
 draw();window.addEventListener('mqlang',draw);
 })();
@@ -193,6 +193,8 @@ draw();window.addEventListener('mqlang',draw);
   <a href="greetings.html">بطاقات منقذك 🎉</a>
   <a href="#docs">الخطابات والنماذج ✉</a>
   <a href="penalties-guide.html">دليل الجزاءات ⚖️</a>
+  <a href="fines.html" data-en="Establishment fines 🚫">مخالفات المنشأة 🚫</a>
+  <a href="faq.html" data-en="FAQ & quiz ❓">أسئلة واختبار ❓</a>
   <a href="#leave">الإجازات 🌴</a>
   <a href="#kpi">لوحة المؤشرات والأداء 📊</a>
   <a href="#settle">المخالصة ونهاية الخدمة 🤝</a>
@@ -1418,6 +1420,48 @@ function calc(){var out=document.getElementById('rg'),sa=V.n!=='non',nw=sa&&V.r=
 box.addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;V[k]=e.target.value;if(e.target.tagName!=='SELECT')calc()});
 box.addEventListener('change',function(e){if(e.target.tagName==='SELECT'){V[e.target.dataset.k]=e.target.value;draw()}});
 draw();window.addEventListener('mqlang',draw);
+})();
+</script>
+<script id="mq-dt-js">
+(function(){
+var L=function(a,e){return document.documentElement.lang==='en'?e:a};
+var V={mode:'g2h'};
+var HF=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura',{timeZone:'UTC',day:'numeric',month:'numeric',year:'numeric'});
+var HM=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+var WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],WE=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var GM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function hij(d){var o={};HF.formatToParts(d).forEach(function(p){o[p.type]=parseInt(p.value,10)});return{y:o.year,m:o.month,d:o.day}}
+function h2g(y,m,d){var est=Date.UTC(622,6,19)+Math.floor(((y-1)*354.367+(m-1)*29.53+d-1))*864e5;for(var i=-40;i<=40;i++){var t=new Date(est+i*864e5),x=hij(t);if(x.y===y&&x.m===m&&x.d===d)return t}return null}
+function gs(d){return L(WD[d.getUTCDay()],WE[d.getUTCDay()])+' '+d.getUTCDate()+' '+L(GM[d.getUTCMonth()]+' '+d.getUTCFullYear()+'م',['January','February','March','April','May','June','July','August','September','October','November','December'][d.getUTCMonth()]+' '+d.getUTCFullYear())}
+function hs(d){var x=hij(d);return L(x.d+' '+HM[x.m-1]+' '+x.y+'هـ',x.d+'/'+x.m+'/'+x.y+' AH')}
+function add(a,n){var d=new Date(Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+n,1)),last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(a.getUTCDate(),last));return d}
+var sec=document.getElementById('v-dates');if(!sec)return;
+var box=document.createElement('div');box.className='card';box.id='x_date';sec.appendChild(box);
+function inp(k,ar,en,type){return '<label>'+L(ar,en)+'<input data-k="'+k+'" type="'+type+'"'+(type==='number'?' inputmode="numeric" min="0"':'')+' value="'+(V[k]||'')+'"></label>'}
+function sel(k,ar,en,o){return '<label>'+L(ar,en)+'<select data-k="'+k+'">'+o.map(function(x){return '<option value="'+x[0]+'"'+(V[k]===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label>'}
+function draw(){var m=V.mode,f='';
+ if(m==='g2h')f=inp('g','التاريخ الميلادي','Gregorian date','date');
+ if(m==='h2g')f=inp('hd','اليوم (هجري)','Hijri day','number')+sel('hm','الشهر الهجري','Hijri month',[['',L('اختر','Choose')]].concat(HM.map(function(n,i){return[String(i+1),(i+1)+' - '+n]})))+inp('hy','السنة الهجرية','Hijri year','number');
+ if(m==='diff')f=inp('a','من تاريخ','From','date')+inp('b','إلى تاريخ','To','date');
+ if(m==='add')f=inp('s','التاريخ','Date','date')+sel('op','العملية','Operation',[['1',L('إضافة','Add')],['-1',L('طرح','Subtract')]])+inp('ny','سنوات','Years','number')+inp('nm','أشهر','Months','number')+inp('nd','أيام','Days','number');
+ box.innerHTML='<h2>'+L('تحويل التاريخ وحساب المدد','Date converter & durations')+'</h2><div class="grid">'+sel('mode','المطلوب','Task',[['g2h',L('ميلادي إلى هجري','Gregorian to Hijri')],['h2g',L('هجري إلى ميلادي','Hijri to Gregorian')],['diff',L('المدة بين تاريخين','Time between dates')],['add',L('إضافة أو طرح مدة','Add or subtract')]])+f+'</div><div id="rd"></div><p class="note">'+L('حسب تقويم أم القرى. المدة بين تاريخين تحسب من تاريخ البداية ولا تشمل يوم النهاية. للمواعيد النظامية تأكد من طريقة العد في النص النظامي.','Umm al-Qura calendar. Durations exclude the end day. For legal deadlines check how the text counts days.')+'</p>';calc()}
+function row(a,v){return '<div class="row"><span class="k">'+a+'</span><span class="v" style="direction:'+L('rtl','ltr')+';unicode-bidi:isolate">'+v+'</span></div>'}
+function D(s){if(!s)return null;var d=new Date(s+'T00:00:00Z');return isNaN(d)||d.getUTCFullYear()<1938||d.getUTCFullYear()>2076?null:d}
+function calc(){var o=document.getElementById('rd'),m=V.mode,h='';
+ if(m==='g2h'){var g=D(V.g);if(g)h=row(L('هجري','Hijri'),hs(g))+row(L('اليوم','Day'),gs(g))}
+ if(m==='h2g'){var y=+V.hy,mm=+V.hm,dd=+V.hd;if(y>=1357&&y<=1500&&mm&&dd){var t=dd>=1&&dd<=30?h2g(y,mm,dd):null;h=t?row(L('ميلادي','Gregorian'),gs(t)):'<p class="note">'+L('هذا اليوم غير موجود في التقويم.','This date does not exist.')+'</p>'}}
+ if(m==='diff'){var a=D(V.a),b=D(V.b);if(a&&b){if(b<a)h='<p class="note">'+L('تاريخ النهاية قبل البداية.','End is before start.')+'</p>';else{var n=0;while(add(a,n+1)<=b)n++;var r=Math.round((b-add(a,n))/864e5),t=Math.round((b-a)/864e5);h=row(L('المدة','Duration'),Math.floor(n/12)+L(' سنة، ',' y, ')+n%12+L(' شهر، ',' m, ')+r+L(' يوم',' d'))+row(L('مجموع الأيام','Total days'),t.toLocaleString('en-US'))+row(L('أسابيع وأيام','Weeks and days'),Math.floor(t/7)+L(' أسبوع و',' w ')+t%7+L(' يوم',' d'))}}}
+ if(m==='add'){var s=D(V.s),k=+(V.op||1);if(s){var x=add(s,k*(12*Math.floor(+V.ny||0)+Math.floor(+V.nm||0)));x=new Date(+x+k*Math.floor(+V.nd||0)*864e5);h=row(L('الناتج','Result'),gs(x))+row(L('هجري','Hijri'),hs(x))}}
+ o.innerHTML=h}
+box.addEventListener('input',function(e){var k=e.target.dataset.k;if(!k||e.target.tagName==='SELECT')return;V[k]=e.target.value;calc()});
+box.addEventListener('change',function(e){if(e.target.tagName==='SELECT'){V[e.target.dataset.k]=e.target.value;draw()}});
+draw();window.addEventListener('mqlang',draw);
+
+var cs=document.getElementById('v-cost');if(!cs)return;
+var bx=document.createElement('div');bx.className='card';bx.id='x_dep';cs.appendChild(bx);var W={};
+function dd(){bx.innerHTML='<h2>'+L('المقابل المالي للمرافقين','Dependents fee')+'</h2><div class="grid"><label>'+L('عدد المرافقين','Dependents')+'<input data-k="n" type="number" min="0" step="1" inputmode="numeric" value="'+(W.n||'')+'"></label><label>'+L('عدد الأشهر','Months')+'<input data-k="m" type="number" min="1" step="1" inputmode="numeric" value="'+(W.m||12)+'"></label></div><div id="rdp"></div><p class="note">'+L('400 ريال شهرياً لكل مرافق (منذ 1 يوليو 2020)، تُدفع مقدماً عند إصدار أو تجديد الإقامة. لا تشمل رسوم الإقامة نفسها ولا حالات الإعفاء. المبلغ المعتمد ما يظهر في أبشر وسداد. آخر تحقق: 25 ديسمبر 2026.','SAR 400 a month per dependent (since 1 July 2020), paid in advance. Excludes iqama fees and exemptions. The Absher/SADAD amount prevails. Checked 25 December 2026.')+'</p>';dc()}
+function dc(){var n=Math.floor(+W.n||0),m=Math.floor(+(W.m===undefined?12:W.m)||0);document.getElementById('rdp').innerHTML=n>0&&m>0?'<div class="big" style="margin-top:12px"><span>'+L('الإجمالي','Total')+'</span><b>'+(400*n*m).toLocaleString('en-US')+' '+L('ريال','SAR')+'</b></div>':''}
+bx.addEventListener('input',function(e){W[e.target.dataset.k]=e.target.value;dc()});dd();window.addEventListener('mqlang',dd);
 })();
 </script>
 <script id="mq-77-js">
