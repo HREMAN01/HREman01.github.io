@@ -175,7 +175,7 @@ html[lang=en] #paper,html[lang=en] #doc{direction:rtl;text-align:right}
 </style>
 <script id="mq-new-js">
 (function(){
-var N=[['nitaqat','x_imp','📊','تحليل أثر التوطين والأجور','Saudization & wage impact'],['cost','x_fees','🪪','رسوم الإقامة','Iqama fees'],['cost','x_visa','✈️','رسوم التأشيرة ونقل الخدمات','Visa & transfer fees'],['salary','x_mud','📈','التزام مُدد','Mudad compliance'],['dates','v-dates','📅','متابعة التواريخ','Date tracker'],['notice','x_77','⚖️','تعويض المادة 77','Art. 77 compensation']];
+var N=[['nitaqat','x_imp','📊','تحليل أثر التوطين والأجور','Saudization & wage impact'],['cost','x_fees','🪪','رسوم الإقامة','Iqama fees'],['cost','x_visa','✈️','رسوم التأشيرة ونقل الخدمات','Visa & transfer fees'],['salary','x_mud','📈','التزام مُدد','Mudad compliance'],['dates','v-dates','📅','متابعة التواريخ','Date tracker'],['notice','x_77','⚖️','تعويض المادة 77','Art. 77 compensation'],['salary','x_gosi','🛡️','اشتراك التأمينات','GOSI contributions']];
 var el=document.getElementById('mqnew');
 function draw(){var en=document.documentElement.lang==='en';
  el.innerHTML='<h2><b>'+(en?'New':'جديد')+'</b>'+(en?'New tools':'حاسبات وأدوات جديدة')+'</h2><div>'+N.map(function(x,i){return '<button type="button" data-i="'+i+'"><i aria-hidden="true">'+x[2]+'</i>'+(en?x[4]:x[3])+'</button>'}).join('')+'</div>'}
@@ -1374,6 +1374,49 @@ function ics(){
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.map(fold).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));
  a.download='munqithak-deadlines.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
 (function(){var el=document.getElementById('upd');if(el)el.addEventListener('click',function(e){if(e.target.closest('button[data-ics]'))ics()})})();
+draw();window.addEventListener('mqlang',draw);
+})();
+</script>
+<script id="mq-gosi-js">
+(function(){
+var sec=document.getElementById('v-salary');if(!sec)return;
+var box=document.createElement('div');box.className='card';box.id='x_gosi';sec.appendChild(box);
+var V={};
+var L=function(a,e){return document.documentElement.lang==='en'?e:a};
+var f=function(n){return (Math.round(n*100+1e-6)/100).toLocaleString('en-US')};
+var now=new Date(),CUR=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+function sel(k,ar,en,opts){return '<label>'+L(ar,en)+'<select data-k="'+k+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(V[k]===o[0]?' selected':'')+'>'+L(o[1],o[2])+'</option>'}).join('')+'</select></label>'}
+function num(k,ar,en){return '<label>'+L(ar,en)+'<input data-k="'+k+'" type="number" min="0" step="any" inputmode="decimal" value="'+(V[k]||'')+'"></label>'}
+function link(u,a,e){return '<a href="'+u+'" target="_blank" rel="noopener">'+L(a,e)+'</a>'}
+function draw(){var sa=V.n!=='non',nw=sa&&V.r==='new';
+ box.innerHTML='<h2>'+L('اشتراك التأمينات الاجتماعية','Social insurance contributions (GOSI)')+'</h2><div class="grid">'+
+ sel('n','الجنسية','Nationality',[['sa','سعودي','Saudi'],['non','غير سعودي','Non-Saudi']])+
+ (sa?sel('r','أول تسجيل في التأمينات','First GOSI registration',[['old','قبل 3 يوليو 2024 أو له مدد سابقة','Before 3 July 2024 or has prior periods'],['new','من 3 يوليو 2024 بدون مدد سابقة','From 3 July 2024, no prior periods']]):'')+
+ (nw?'<label>'+L('شهر الاشتراك','Contribution month')+'<input data-k="m" type="month" min="2024-07" value="'+(V.m||CUR)+'"></label>':'')+
+ num('b','الراتب الأساسي','Basic salary')+
+ sel('ht','السكن','Housing',[['cash','بدل نقدي','Cash allowance'],['kind','سكن عيني من المنشأة','Provided in kind'],['none','بدون','None']])+
+ (!V.ht||V.ht==='cash'?num('h','بدل السكن الشهري','Monthly housing allowance'):'')+
+ num('c','العمولات ونسب المبيعات الخاضعة (إن وجدت)','Commissions / sales percentages (if any)')+
+ '</div><div id="rg"></div><p class="note">'+
+ L('الأجر الخاضع = الأساسي + السكن + العمولات. السكن العيني يُقدّر سنوياً براتبين أساسيين. التأمينات تحسب على الأجر المسجل عندها. ساند للسعوديين المشمولين بفرع المعاشات ودون 59 سنة. لا تشمل الحاسبة مواطني دول الخليج. النتيجة استرشادية، والمعتمد فاتورة التأمينات.','Contributory wage = basic + housing + commissions. In-kind housing is valued at two basic salaries a year. GOSI bills on the registered wage. SANED covers Saudis in the pension branch under age 59. GCC nationals are not covered here. Indicative only; the GOSI invoice prevails.')+
+ '<br>'+L('المصادر: ','Sources: ')+link('https://www.gosi.gov.sa/GOSIOnline/Social_Insurance_Law?locale=ar','نظام التأمينات','Social Insurance Law')+' · '+link('https://awareness.gosi.gov.sa/businessJourney.html','النظام الجديد والتدرج','New law step-up')+' · '+link('https://www.spa.gov.sa/N2349640','إعلان التأمينات (واس)','GOSI announcement (SPA)')+
+ '<br>'+L('آخر تحقق: 25 ديسمبر 2026.','Last checked: 25 December 2026.')+'</p>';
+ calc()}
+function calc(){var out=document.getElementById('rg'),sa=V.n!=='non',nw=sa&&V.r==='new',b=+V.b||0,ht=V.ht||'cash';
+ var hs=ht==='cash'?+V.h||0:ht==='kind'?b*2/12:0,c=+V.c||0,raw=b+hs+c;
+ if(b<0||hs<0||c<0||raw<=0){out.innerHTML='';return}
+ var min=sa?1500:400,base=Math.min(45000,Math.max(min,raw)),m=V.m||CUR;
+ if(nw&&m<'2024-07'){out.innerHTML='<p class="note">'+L('اختر شهراً من يوليو 2024.','Choose a month from July 2024.')+'</p>';return}
+ var p=!nw?9:m>='2028-07'?11:m>='2027-07'?10.5:m>='2026-07'?10:m>='2025-07'?9.5:9;
+ var rows=sa?[[L('المعاشات','Pension'),p,p],[L('ساند','SANED'),0.75,0.75],[L('الأخطار المهنية','Occupational hazards'),0,2]]:[[L('الأخطار المهنية','Occupational hazards'),0,2]];
+ var r2=function(x){return Math.round(x*100+1e-6)/100},te=0,tr=0,pe=0,pr=0;
+ var body=rows.map(function(x){var e=r2(base*x[1]/100),r=r2(base*x[2]/100);te+=e;tr+=r;pe+=x[1];pr+=x[2];var line=function(a,en,pc,v){return '<div class="row"><span class="k"><span>'+x[0]+' — '+L(a,en)+' <bdi>'+pc+'%</bdi></span></span><span class="v">'+f(v)+'</span></div>'};return (sa&&x[1]?line('الموظف','Employee',x[1],e):'')+line('المنشأة','Employer',x[2],r)}).join('');
+ var big=function(a,e,v){return '<div class="big" style="margin-top:12px"><span>'+L(a,e)+'</span><b>'+f(v)+' '+L('ريال','SAR')+'</b></div>'};
+ out.innerHTML='<div class="row"><span class="k">'+L('الأجر الخاضع للاشتراك','Contributory wage')+'</span><span class="v">'+f(base)+'</span></div>'+
+ (raw>45000?'<p class="note">'+L('طُبق الحد الأعلى 45,000.','Capped at 45,000.')+'</p>':raw<min?'<p class="note">'+L('طُبق الحد الأدنى ','Minimum applied: ')+f(min)+'</p>':'')+
+ body+big('الخصم من الموظف ('+r2(pe)+'%)','Employee deduction ('+r2(pe)+'%)',te)+big('على المنشأة ('+r2(pr)+'%)','Employer share ('+r2(pr)+'%)',tr)+big('إجمالي الاشتراك الشهري','Total monthly contribution',te+tr)}
+box.addEventListener('input',function(e){var k=e.target.dataset.k;if(!k)return;V[k]=e.target.value;if(e.target.tagName!=='SELECT')calc()});
+box.addEventListener('change',function(e){if(e.target.tagName==='SELECT'){V[e.target.dataset.k]=e.target.value;draw()}});
 draw();window.addEventListener('mqlang',draw);
 })();
 </script>
