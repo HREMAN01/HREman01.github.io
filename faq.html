@@ -31,4 +31,4 @@ $('quiz').onclick=e=>{const b=e.target.closest('.opt'),c=b&&b.closest('.card');i
  if(j!==x[4]){b.classList.add('bad');p.innerHTML=`اخترتي «${x[3][j]}» وهو غير صحيح، الصحيح «${x[3][x[4]]}». ${x[5]} (${x[6]} · ${EFF(x[6])}${SRC(x[6])})`}else p.innerHTML=`صحيح. ${x[5]} (${x[6]} · ${EFF(x[6])}${SRC(x[6])})`;
  if(Object.keys(ans).length===cur.length){const wrong=cur.filter((x,i)=>ans[i]!==x[4]),sc=Math.round((cur.length-wrong.length)/cur.length*100);
   $('score').innerHTML=`<div class="row" data-line>نتيجتك: <b>${sc} من 100</b></div>`+(wrong.length?wrong.map(x=>`<div class="row" data-line>أخطأتي في: ${x[2]} — الصحيح: ${x[3][x[4]]} (${x[6]})</div>`).join(''):'<div class="row" data-line>ما فيه أخطاء.</div>')}};
-fill('cat',0);fill('lv',1);$('cat').onchange=$('lv').onchange=$('again').onclick=draw;draw();MQ.attach($('quizbox'),'اختبار نظام العمل',['#score']);</script></div></body></html>
+fill('cat',0);fill('lv',1);$('cat').onchange=$('lv').onchange=$('again').onclick=draw;draw();MQ.attach($('quizbox'),'اختبار نظام العمل',['#score']);</script></div><script src="mqcount.js" defer></script></body></html>

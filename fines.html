@@ -34,4 +34,4 @@ function basket(){const ids=Object.keys(B).filter(k=>B[k]),el=document.getElemen
 function auto(){const n=wk.value;if(/^\d+$/.test(n)&&+n>0){sz.value=+n<=20?'c':+n<=49?'b':'a'}draw()}
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.n){Q[d.n]=e.target.value;document.getElementById('o'+d.n).innerHTML=out(R[d.n-1]);basket()}});
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d.b){B[d.b]=e.target.checked;basket()}});
-wk.oninput=auto;sz.onchange=()=>{wk.value='';draw()};q.oninput=draw;draw();MQ.attach(document.getElementById('calc'),'مخالفات المنشأة',['#sum']);</script></div></body></html>
+wk.oninput=auto;sz.onchange=()=>{wk.value='';draw()};q.oninput=draw;draw();MQ.attach(document.getElementById('calc'),'مخالفات المنشأة',['#sum']);</script></div><script src="mqcount.js" defer></script></body></html>

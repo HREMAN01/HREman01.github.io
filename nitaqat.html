@@ -143,4 +143,4 @@ function render(){fillActs();
  $('src').innerHTML=T('المعادلة: الحد = م × ln(إجمالي المحتسبين) + ث. ','Formula: limit = m × ln(counted total) + c. ')+`<a href="https://www.hrsd.gov.sa/sites/default/files/2026-03/ntaqat-almtwr.pdf" target="_blank" rel="noopener">${T('دليل نطاقات المطور 2026','Nitaqat guide 2026')}</a> (182495). `+T('المعاملات مطابقة للدليل الرسمي بتاريخ 24 ديسمبر 2026. يوم بداية 2027 و2028 يحتاج إلى تحقق. أوزان الأجور سارية حتى 24 أبريل 2027. آخر تحقق: ','Constants matched against the official guide on 24 December 2026. Exact 2027/2028 start days need verification. Wage weights valid until 24 Apr 2027. Checked: ')+'2026-12-24';
  const s={};IDS.forEach(k=>s[k]=$(k).value);put('mq_nit_form',s)}
 IDS.forEach(k=>$(k).addEventListener('input',render));applyLang();render();
-</script></body></html>
+</script><script src="mqcount.js" defer></script></body></html>
