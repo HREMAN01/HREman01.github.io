@@ -31,4 +31,4 @@ addEventListener('hashchange',route);
 document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);document.getElementById('hm').onclick=()=>go(0);
 document.addEventListener('click',e=>{const b=e.target.closest('.q button');if(!b)return;const q=b.parentNode;if(q.dataset.done)return;q.dataset.done=1;const ok=b.dataset.ok==='1';q.dataset.right=ok?1:0;b.classList.add(ok?'ok':'no');q.querySelector('[data-ok="1"]').classList.add('ok');const w=q.querySelector('.why');w.textContent=(ok?'صحيح. ':'غير صحيح. ')+w.dataset.why;const s=q.parentNode,all=[...s.querySelectorAll('.q')];if(all.every(x=>x.dataset.done))s.querySelector('.score').textContent='نتيجتك: '+all.filter(x=>x.dataset.right==='1').length+' من '+all.length});
 route();
-</script></body></html>
+</script><script src="mqcount.js" defer></script></body></html>
